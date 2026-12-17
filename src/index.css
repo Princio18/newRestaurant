@@ -1,0 +1,53 @@
+﻿@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: oklch(72% 0.17 65);
+  --color-primary-content: oklch(20% 0.03 65);
+  --color-secondary: oklch(45% 0.08 55);
+  --color-accent: oklch(72% 0.17 65);
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  --color-primary: oklch(78% 0.16 70);
+  --color-primary-content: oklch(20% 0.03 65);
+  --color-secondary: oklch(85% 0.03 80);
+  --color-accent: oklch(78% 0.16 70);
+  --color-base-100: oklch(20% 0.015 60);
+  --color-base-200: oklch(17% 0.015 60);
+  --color-base-300: oklch(24% 0.015 60);
+}
+
+:root {
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  min-width: 320px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.section-kicker {
+  @apply text-primary font-semibold tracking-[0.25em] uppercase text-sm;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  @apply text-4xl md:text-5xl font-semibold leading-tight;
+}

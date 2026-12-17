@@ -1,0 +1,240 @@
+﻿import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
+
+const resources = {
+  fr: {
+    translation: {
+      brand: "cioTheChef",
+      nav: {
+        home: "Accueil",
+        menu: "Menu",
+        about: "À propos",
+        gallery: "Galerie",
+        testimonials: "Avis",
+        reserve: "Réserver",
+      },
+      hero: {
+        kicker: "Cuisine moderne & passionnée",
+        titleA: "L'art de la table,",
+        titleB: "signé cioTheChef",
+        subtitle:
+          "Des produits frais, une touche créative et une expérience chaleureuse au cœur de chaque assiette.",
+        ctaMenu: "Découvrir le menu",
+        ctaReserve: "Réserver une table",
+        badge: "Depuis 2016",
+        scroll: "Défiler",
+      },
+      menu: {
+        kicker: "Notre carte",
+        title: "Des saveurs qui racontent une histoire",
+        subtitle:
+          "Une sélection de plats signature, préparés avec soin à partir d'ingrédients de saison.",
+        categories: { starters: "Entrées", mains: "Plats", desserts: "Desserts" },
+        items: {
+          s1: { name: "Burrata crémeuse", desc: "Tomates anciennes, pesto basilic, huile d'olive vierge.", price: "14€" },
+          s2: { name: "Tartare de saumon", desc: "Avocat, agrumes, sésame torréfié, touche de yuzu.", price: "16€" },
+          s3: { name: "Velouté de saison", desc: "Légumes rôtis, crème légère, croûtons maison.", price: "12€" },
+          m1: { name: "Filet de bœuf", desc: "Jus réduit au vin rouge, purée truffée, légumes glacés.", price: "32€" },
+          m2: { name: "Bar rôti", desc: "Fenouil confit, beurre citronné, émulsion safranée.", price: "28€" },
+          m3: { name: "Risotto aux cèpes", desc: "Parmesan affiné, herbes fraîches, huile de truffe.", price: "24€" },
+          d1: { name: "Fondant chocolat", desc: "Cœur coulant, glace vanille bourbon.", price: "11€" },
+          d2: { name: "Tiramisu revisité", desc: "Mascarpone léger, café intense, cacao amer.", price: "10€" },
+          d3: { name: "Pavlova fruits rouges", desc: "Meringue croustillante, crème chantilly, fruits frais.", price: "12€" },
+        },
+      },
+      about: {
+        kicker: "À propos",
+        title: "Une cuisine sincère, un chef passionné",
+        p1: "Chez cioTheChef, nous croyons que la bonne cuisine commence par de bons produits. Chaque plat est pensé comme une rencontre entre tradition et créativité.",
+        p2: "Notre équipe vous accueille dans une ambiance moderne et conviviale, pour un déjeuner sur le pouce comme pour un dîner mémorable.",
+        stats: {
+          years: { value: "10+", label: "Années de passion" },
+          dishes: { value: "40+", label: "Recettes maison" },
+          guests: { value: "15k", label: "Clients ravis" },
+        },
+      },
+      gallery: {
+        kicker: "Galerie",
+        title: "Un aperçu de l'expérience",
+        subtitle: "L'ambiance, les assiettes, les moments.",
+      },
+      testimonials: {
+        kicker: "Témoignages",
+        title: "Ils ont adoré l'expérience",
+        items: {
+          t1: { text: "Un dîner exceptionnel. Les saveurs sont justes, le service impeccable. On revient très vite !", author: "Marie L.", role: "Cliente fidèle" },
+          t2: { text: "Le cadre est magnifique et les plats sont aussi beaux que délicieux. Une vraie pépite.", author: "Thomas R.", role: "Amateur de gastronomie" },
+          t3: { text: "Parfait pour un anniversaire. L'équipe a été aux petits soins, merci cioTheChef !", author: "Sarah K.", role: "Cliente" },
+        },
+      },
+      reservation: {
+        kicker: "Réservation",
+        title: "Réservez votre table",
+        subtitle: "Une envie particulière ? Écrivez-nous, nous vous répondrons rapidement.",
+        form: {
+          name: "Nom complet",
+          email: "Email",
+          phone: "Téléphone",
+          date: "Date",
+          time: "Heure",
+          guests: "Personnes",
+          message: "Message (optionnel)",
+          submit: "Confirmer la réservation",
+          sending: "Envoi...",
+          successTitle: "Demande envoyée !",
+          successMsg: "Merci {{name}}, nous vous confirmerons votre table très bientôt.",
+          new: "Nouvelle demande",
+        },
+        errors: {
+          nameMin: "Le nom doit contenir au moins 2 caractères.",
+          email: "Veuillez entrer un email valide.",
+          phone: "Veuillez entrer un numéro valide.",
+          date: "La date est requise.",
+          time: "L'heure est requise.",
+          guestsMin: "Au moins 1 personne.",
+          guestsMax: "Pour plus de 20 personnes, appelez-nous.",
+        },
+        info: {
+          title: "Informations",
+          addressLabel: "Adresse",
+          address: "12 Rue des Saveurs, 75000 Paris",
+          hoursLabel: "Horaires",
+          hours: "Mar - Dim : 12h00 - 14h30 / 19h00 - 22h30",
+          phoneLabel: "Téléphone",
+          phoneValue: "+33 1 23 45 67 89",
+        },
+      },
+      footer: {
+        tagline: "La cuisine moderne, avec cœur.",
+        rights: "Tous droits réservés.",
+        follow: "Suivez-nous",
+        made: "Fait avec passion.",
+      },
+      theme: { light: "Mode clair", dark: "Mode sombre" },
+      lang: { label: "Langue", fr: "FR", en: "EN" },
+    },
+  },
+  en: {
+    translation: {
+      brand: "cioTheChef",
+      nav: {
+        home: "Home",
+        menu: "Menu",
+        about: "About",
+        gallery: "Gallery",
+        testimonials: "Reviews",
+        reserve: "Book a table",
+      },
+      hero: {
+        kicker: "Modern & passionate cuisine",
+        titleA: "The art of dining,",
+        titleB: "by cioTheChef",
+        subtitle:
+          "Fresh ingredients, a creative touch, and a warm experience at the heart of every plate.",
+        ctaMenu: "Explore the menu",
+        ctaReserve: "Book a table",
+        badge: "Since 2016",
+        scroll: "Scroll",
+      },
+      menu: {
+        kicker: "Our menu",
+        title: "Flavors that tell a story",
+        subtitle:
+          "A selection of signature dishes, carefully prepared with seasonal ingredients.",
+        categories: { starters: "Starters", mains: "Mains", desserts: "Desserts" },
+        items: {
+          s1: { name: "Creamy burrata", desc: "Heirloom tomatoes, basil pesto, extra virgin olive oil.", price: "€14" },
+          s2: { name: "Salmon tartare", desc: "Avocado, citrus, toasted sesame, hint of yuzu.", price: "€16" },
+          s3: { name: "Seasonal velouté", desc: "Roasted vegetables, light cream, house croutons.", price: "€12" },
+          m1: { name: "Beef tenderloin", desc: "Red wine jus, truffled mash, glazed vegetables.", price: "€32" },
+          m2: { name: "Roasted sea bass", desc: "Confit fennel, lemon butter, saffron emulsion.", price: "€28" },
+          m3: { name: "Porcini risotto", desc: "Aged parmesan, fresh herbs, truffle oil.", price: "€24" },
+          d1: { name: "Chocolate fondant", desc: "Molten center, bourbon vanilla ice cream.", price: "€11" },
+          d2: { name: "Reimagined tiramisu", desc: "Light mascarpone, intense coffee, bitter cocoa.", price: "€10" },
+          d3: { name: "Red berry pavlova", desc: "Crisp meringue, whipped cream, fresh berries.", price: "€12" },
+        },
+      },
+      about: {
+        kicker: "About",
+        title: "Honest cooking, a passionate chef",
+        p1: "At cioTheChef, we believe great cooking starts with great ingredients. Each dish is crafted as a meeting point between tradition and creativity.",
+        p2: "Our team welcomes you in a modern, friendly atmosphere, whether for a quick lunch or a memorable dinner.",
+        stats: {
+          years: { value: "10+", label: "Years of passion" },
+          dishes: { value: "40+", label: "House recipes" },
+          guests: { value: "15k", label: "Happy guests" },
+        },
+      },
+      gallery: {
+        kicker: "Gallery",
+        title: "A glimpse of the experience",
+        subtitle: "The mood, the plates, the moments.",
+      },
+      testimonials: {
+        kicker: "Testimonials",
+        title: "Guests love the experience",
+        items: {
+          t1: { text: "An outstanding dinner. Perfectly balanced flavors and impeccable service. We'll be back soon!", author: "Marie L.", role: "Regular guest" },
+          t2: { text: "The setting is beautiful and the dishes are as stunning as they are delicious. A real gem.", author: "Thomas R.", role: "Food enthusiast" },
+          t3: { text: "Perfect for a birthday. The team took great care of us, thank you cioTheChef!", author: "Sarah K.", role: "Guest" },
+        },
+      },
+      reservation: {
+        kicker: "Reservation",
+        title: "Book your table",
+        subtitle: "A special request? Write to us and we'll get back to you quickly.",
+        form: {
+          name: "Full name",
+          email: "Email",
+          phone: "Phone",
+          date: "Date",
+          time: "Time",
+          guests: "Guests",
+          message: "Message (optional)",
+          submit: "Confirm reservation",
+          sending: "Sending...",
+          successTitle: "Request sent!",
+          successMsg: "Thank you {{name}}, we'll confirm your table very soon.",
+          new: "New request",
+        },
+        errors: {
+          nameMin: "Name must be at least 2 characters.",
+          email: "Please enter a valid email.",
+          phone: "Please enter a valid phone number.",
+          date: "Date is required.",
+          time: "Time is required.",
+          guestsMin: "At least 1 guest.",
+          guestsMax: "For more than 20 guests, please call us.",
+        },
+        info: {
+          title: "Information",
+          addressLabel: "Address",
+          address: "12 Rue des Saveurs, 75000 Paris",
+          hoursLabel: "Hours",
+          hours: "Tue - Sun: 12:00 PM - 2:30 PM / 7:00 PM - 10:30 PM",
+          phoneLabel: "Phone",
+          phoneValue: "+33 1 23 45 67 89",
+        },
+      },
+      footer: {
+        tagline: "Modern cooking, made with heart.",
+        rights: "All rights reserved.",
+        follow: "Follow us",
+        made: "Made with passion.",
+      },
+      theme: { light: "Light mode", dark: "Dark mode" },
+      lang: { label: "Language", fr: "FR", en: "EN" },
+    },
+  },
+};
+
+i18n.use(LanguageDetector).use(initReactI18next).init({
+  resources,
+  fallbackLng: "fr",
+  supportedLngs: ["fr", "en"],
+  interpolation: { escapeValue: false },
+  detection: { order: ["localStorage", "navigator"], caches: ["localStorage"] },
+});
+
+export default i18n;
