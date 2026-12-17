@@ -317,7 +317,7 @@ function App() {
 
       {/* Menu */}
       <section id="menu" className="section-padding bg-base-100">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto mt-12">
           <motion.div className="text-center max-w-2xl mx-auto mb-12" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={stagger}>
             <motion.p variants={fadeUp} className="section-kicker">{t("menu.kicker")}</motion.p>
             <motion.h2 variants={fadeUp} className="section-title">{t("menu.title")}</motion.h2>
@@ -358,7 +358,7 @@ function App() {
 
       {/* About */}
       <section id="about" className="section-padding bg-base-200/60">
-        <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-2 items-center">
+        <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-2 items-center mt-12">
           <motion.div className="relative" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp}>
             <img
               src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1200&q=80"
@@ -390,7 +390,7 @@ function App() {
 
       {/* Gallery */}
       <section id="gallery" className="section-padding bg-base-100">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto mt-25">
           <motion.div className="text-center max-w-2xl mx-auto mb-12" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={stagger}>
             <motion.p variants={fadeUp} className="section-kicker">{t("gallery.kicker")}</motion.p>
             <motion.h2 variants={fadeUp} className="section-title">{t("gallery.title")}</motion.h2>
@@ -418,7 +418,7 @@ function App() {
 
       {/* Testimonials */}
       <section id="testimonials" className="section-padding bg-base-200/60">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto mt-12">
           <motion.div className="text-center max-w-2xl mx-auto mb-12" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={stagger}>
             <motion.p variants={fadeUp} className="section-kicker">{t("testimonials.kicker")}</motion.p>
             <motion.h2 variants={fadeUp} className="section-title">{t("testimonials.title")}</motion.h2>
